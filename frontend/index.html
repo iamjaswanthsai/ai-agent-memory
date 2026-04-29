@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent — Intelligent Assistant with Memory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="app-layout">
+        <!-- Session Sidebar -->
+        <aside class="session-sidebar" id="sessionSidebar">
+            <div class="sidebar-header">
+                <div class="logo"><div class="logo-icon">🧠</div><h1>AI Agent</h1></div>
+                <p class="subtitle">Memory-Powered Assistant</p>
+            </div>
+            <button class="btn-new-session" id="newSessionBtn">+ New Session</button>
+            <div class="session-list" id="sessionList"><p class="empty-state">No sessions</p></div>
+            <div class="sidebar-stats">
+                <div class="mini-stat"><span class="mini-val" id="memCount">0</span><span class="mini-label">Memories</span></div>
+                <div class="mini-stat"><span class="mini-val" id="sesCount">0</span><span class="mini-label">Sessions</span></div>
+            </div>
+            <button class="btn-memory" id="memoryBtn">🧠 View Memories</button>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome" id="welcomeScreen">
+                    <div class="welcome-icon">🧠</div>
+                    <h2>Intelligent Agent</h2>
+                    <p>I'm an AI agent with persistent memory. I can search the web, run calculations, execute code, and I'll remember what you tell me across sessions.</p>
+                    <div class="tool-badges">
+                        <span class="badge">🔍 Web Search</span>
+                        <span class="badge">🧮 Calculator</span>
+                        <span class="badge">🐍 Code Execution</span>
+                        <span class="badge">🧠 Long-term Memory</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <div class="input-row">
+                    <textarea id="chatInput" placeholder="Ask anything..." rows="1" maxlength="4000"></textarea>
+                    <button class="send-btn" id="sendBtn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+                <p class="hint">Enter to send · Shift+Enter for new line · Tools: search, calculate, code</p>
+            </div>
+        </main>
+
+        <!-- Reasoning Trace Panel -->
+        <aside class="trace-panel" id="tracePanel">
+            <div class="trace-header">
+                <h3>⚡ Reasoning Trace</h3>
+                <button class="trace-toggle" id="traceToggle">×</button>
+            </div>
+            <div class="trace-content" id="traceContent">
+                <p class="empty-state">Reasoning steps will appear here during conversations.</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Memory Drawer -->
+    <div class="memory-overlay" id="memoryOverlay" style="display:none">
+        <div class="memory-drawer">
+            <div class="drawer-header">
+                <h3>🧠 Long-term Memory</h3>
+                <button class="close-btn" id="closeMemory">×</button>
+            </div>
+            <div class="memory-search">
+                <input type="text" id="memorySearch" placeholder="Search memories...">
+            </div>
+            <div class="memory-list" id="memoryList"><p class="empty-state">No memories stored yet</p></div>
+            <button class="btn-danger" id="clearMemoryBtn">Clear All Memories</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
